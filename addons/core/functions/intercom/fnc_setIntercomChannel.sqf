@@ -26,7 +26,7 @@ params [
     ["_channel", 1, [1]]
 ];
 
-if (!alive _vehicle || !alive _player || !isPlayer _player) exitWith {};
+if (!alive _vehicle || !alive _player || {!isPlayer _player && {!(_player in allPlayers)}}) exitWith {};
 
 private _oldChannel = [_vehicle, _player] call TFAR_fnc_getIntercomChannel;
 

@@ -39,4 +39,6 @@ _allUnits pushBackUnique TFAR_currentUnit;//Will be duplicate in normal play but
 
 
 //We have duplicates in here. But fnc_processPlayerPositions takes care of them.
-_allUnits select {((isPlayer _x) && (alive _x)) || {_x getVariable ["TFAR_forceSpectator",false]}}
+//isPlayer can be false for a real player, allPlayers still has him (see TFAR_fnc_getPlayerName)
+private _allPlayers = allPlayers;
+_allUnits select {(alive _x && {isPlayer _x || {_x in _allPlayers}}) || {_x getVariable ["TFAR_forceSpectator",false]}}

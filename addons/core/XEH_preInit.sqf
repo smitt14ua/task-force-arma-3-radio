@@ -127,6 +127,8 @@ if (hasInterface) then {//Clientside Variables
     GVAR(collectSpeakerRadios) = true;
     TFAR_currentNearPlayers = [];
     TFAR_currentFarPlayers = [];
+    GVAR(unrecognizedPlayers) = []; //see TFAR_fnc_logUnrecognizedPlayers
+    GVAR(lastUnrecognizedCheck) = diag_tickTime;
     TFAR_currentNearPlayersProcessing = [];
     TFAR_currentFarPlayersProcessing = [];
 

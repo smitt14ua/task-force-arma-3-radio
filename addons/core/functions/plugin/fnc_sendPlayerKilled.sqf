@@ -41,11 +41,11 @@ private _name = "";
 if (_controllerIndex == -1) then {
     if (_this in allPlayers) then {
         _name = _this getVariable ["TFAR_pluginUnitName", ""];
-        if (_name isEqualTo "") then {_name = _this getVariable ["TFAR_unitName", name _this]};
+        if (_name isEqualTo "") then {_name = _this call TFAR_fnc_getPlayerName};
     };
 } else {
     private _controller = allPlayers select _controllerIndex;
-    _name = _controller getVariable ["TFAR_unitName", name _controller];
+    _name = _controller call TFAR_fnc_getPlayerName;
 };
 if (_name isEqualTo "") exitWith {};
 

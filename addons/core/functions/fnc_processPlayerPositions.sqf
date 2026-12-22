@@ -49,7 +49,7 @@ if (!TFAR_currentNearPlayersProcessed) then {
     private _unitNames = [];
     {
         private _controlled = _x getVariable ["TFAR_controlledUnit", objNull];
-        private _unitName = _x getVariable ["TFAR_unitName", name _x];
+        private _unitName = _x call TFAR_fnc_getPlayerName;
         if (_x getVariable ["TFAR_forceSpectator", false]) then {
             _unitName = _x getVariable ["TFAR_spectatorName", _unitName];
         };
@@ -147,7 +147,7 @@ if (!TFAR_currentFarPlayersProcessed) then {
 
     {
         private _controlled = _x getVariable ["TFAR_controlledUnit", objNull];
-        private _unitName = _x getVariable ["TFAR_unitName", name _x];
+        private _unitName = _x call TFAR_fnc_getPlayerName;
         if (_x getVariable ["TFAR_forceSpectator", false]) then {
             _unitName = _x getVariable ["TFAR_spectatorName", _unitName];
         };
@@ -184,7 +184,13 @@ if (_needNearPlayerScan) then {
     TFAR_currentNearPlayers = TFAR_currentNearPlayers arrayIntersect TFAR_currentNearPlayers; //Remove duplicates
 
     //allPlayers includes dead players, they are skipped (spectators aside) when processed
-    TFAR_currentFarPlayers = (allPlayers - TFAR_currentNearPlayers) select {isPlayer _x};
+    //No isPlayer check: it can be false for a real player, who then couldn't be heard (see TFAR_fnc_getPlayerName)
+    TFAR_currentFarPlayers = allPlayers - TFAR_currentNearPlayers;
+
+    if (diag_tickTime - GVAR(lastUnrecognizedCheck) > 10) then {
+        GVAR(lastUnrecognizedCheck) = diag_tickTime;
+        call TFAR_fnc_logUnrecognizedPlayers;
+    };
 
     TFAR_lastPlayerScanTime = diag_tickTime;
 };

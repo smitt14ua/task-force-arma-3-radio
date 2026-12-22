@@ -156,6 +156,8 @@ PREP(getSpeakerRadioData);
 PREP(getSwSettings);
 PREP(getLrSettings);
 PREP(getNearPlayers);
+PREP(getPlayerName);
+PREP(logUnrecognizedPlayers);
 PREP(getVehicleConfigProperty);
 PREP(getWeaponConfigProperty);
 PREP(getCopilot);

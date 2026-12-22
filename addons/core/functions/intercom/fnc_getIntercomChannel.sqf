@@ -24,7 +24,7 @@ params [
     ["_player", objNull, [objNull]]
 ];
 
-if (isNull _vehicle || !isPlayer _player) exitWith { -1 };
+if (isNull _vehicle || {!isPlayer _player && {!(_player in allPlayers)}}) exitWith { -1 };
 
 private _intercom = _vehicle getVariable [format ["TFAR_IntercomSlot_%1", netId _player], -2];
 if (_intercom == -2) then {

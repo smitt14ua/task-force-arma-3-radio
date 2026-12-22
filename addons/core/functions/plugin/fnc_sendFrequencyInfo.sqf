@@ -100,7 +100,11 @@ private _alive = alive TFAR_currentUnit;
 //Cache the name while alive: a dead unit's name isn't usable, and profileName lacks the " (2)" Arma adds to duplicate names.
 private _nickname = if (alive player) then {
     private _name = name player;
-    player setVariable [QGVAR(aliveName), _name];
+    //Broadcast (once per unit and name): clients that don't recognize us use it, see TFAR_fnc_getPlayerName
+    if ([player, _name] isNotEqualTo (missionNamespace getVariable [QGVAR(broadcastName), []])) then {
+        GVAR(broadcastName) = [player, _name];
+        player setVariable [QGVAR(aliveName), _name, true];
+    };
     _name
 } else {
     player getVariable [QGVAR(aliveName), profileName]

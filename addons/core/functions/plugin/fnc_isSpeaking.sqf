@@ -21,7 +21,7 @@
 */
 
 //Same name as the POS update of this unit (TFAR_fnc_processPlayerPositions)
-private _unitName = _this getVariable ["TFAR_unitName", name _this];
+private _unitName = _this call TFAR_fnc_getPlayerName;
 if (_this getVariable ["TFAR_forceSpectator", false]) then {
     _unitName = _this getVariable ["TFAR_spectatorName", _unitName];
 };
