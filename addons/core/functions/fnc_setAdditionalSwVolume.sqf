@@ -21,10 +21,8 @@
 
 params ["_radio_id", "_value"];
 
-private _settings = _radio_id call TFAR_fnc_getSwSettings;
-if (isNil "_settings") exitWith {}; //No radio
-_settings set [TFAR_ADDITIONAL_VOLUME_OFFSET, _value];
-[_radio_id, _settings] call TFAR_fnc_setSwSettings;
+if (isNil {_radio_id call TFAR_fnc_getSwSettings}) exitWith {}; //No radio
+[_radio_id, _value, true] call TFAR_fnc_setRadioVolume;
 
 // Unit, radio ID, volume, additional channel
 ["OnSWvolumeSet", [TFAR_currentUnit, _radio_id, _value, true]] call TFAR_fnc_fireEventHandlers;

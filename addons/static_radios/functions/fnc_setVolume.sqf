@@ -27,18 +27,8 @@ private _radio_id = _radioContainer call TFAR_static_radios_fnc_instanciatedRadi
 
 if (_radio_id call TFAR_fnc_isLRRadio) then {
     _radio_id = [_radio_id, "radio_settings"];
-    private _settings = _radio_id call TFAR_fnc_getLrSettings;
-
-    _settings set [VOLUME_OFFSET, _volume];
-
-    [_radio_id, _settings] call TFAR_fnc_setLrSettings;
-} else {
-    private _settings = _radio_id call TFAR_fnc_getSwSettings;
-
-    _settings set [VOLUME_OFFSET, _volume];
-
-    [_radio_id, _settings] call TFAR_fnc_setSwSettings;
 };
+[_radio_id, _volume] call TFAR_fnc_setRadioVolume;
 
 if (_volume+10 > (missionNamespace getVariable ["TF_speakerDistance", 20])) then { //If volume is bigger than normal hearing Range.. Increase hearing range.
     missionNamespace setVariable ["TF_speakerDistance",_volume+20,true];

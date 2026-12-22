@@ -37,7 +37,7 @@ jobs:
         run: git lfs pull --include "ts/lib/x64/*"
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v3
-      # Project targets Win 8.1 SDK, absent on runner
+      # Project asks for the VS 2026 toolset (v145), v143 is what our builds were tested with
       # AppVeyorBuild = release mode like the official builds: no Tracy profiler (its exception handler
       # outlives the unloaded DLL and crashes TeamSpeak), plugin command logs on. Build number > mod's
       # minimumPluginVersion (339). CL takes # instead of = in /D.
@@ -48,7 +48,7 @@ jobs:
           $version = "1.1.$num"
           $env:CL = "/DAppVeyorBuild#\`"$version\`" /DAppVeyorBuildNum#$num"
           "version=$version" >> $env:GITHUB_OUTPUT
-          msbuild ts/src/task_force_radio_plugin.vcxproj -nologo -m -v:minimal -p:Configuration=Release -p:Platform=x64 -p:WindowsTargetPlatformVersion=10.0
+          msbuild ts/src/task_force_radio_plugin.vcxproj -nologo -m -v:minimal -p:Configuration=Release -p:Platform=x64 -p:PlatformToolset=v143 -p:WindowsTargetPlatformVersion=10.0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Package the plugin
         id: package
